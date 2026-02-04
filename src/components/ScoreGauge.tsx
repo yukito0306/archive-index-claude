@@ -14,9 +14,9 @@ export function ScoreGauge({ score, label, size = "medium" }: ScoreGaugeProps) {
   const viewBoxSize = (radius + strokeWidth) * 2;
 
   const getScoreColor = (score: number) => {
-    if (score >= 70) return "#22c55e"; // green-500
-    if (score >= 40) return "#f97316"; // orange-500
-    return "#ef4444"; // red-500
+    if (score >= 70) return "#22c55e"; // green
+    if (score >= 40) return "#c27035"; // copper orange
+    return "#dc2626"; // red
   };
 
   return (

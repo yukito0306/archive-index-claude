@@ -51,7 +51,7 @@ export function PriceDistributionChart({ data }: PriceDistributionChartProps) {
             />
             <Bar
               dataKey="count"
-              fill="#f97316"
+              fill="#c27035"
               radius={[4, 4, 0, 0]}
               maxBarSize={40}
             />

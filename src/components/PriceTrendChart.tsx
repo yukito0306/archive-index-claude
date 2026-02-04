@@ -51,10 +51,10 @@ export function PriceTrendChart({ data }: PriceTrendChartProps) {
             <Line
               type="monotone"
               dataKey="price"
-              stroke="#f97316"
+              stroke="#c27035"
               strokeWidth={2}
-              dot={{ fill: "#f97316", strokeWidth: 0, r: 3 }}
-              activeDot={{ fill: "#f97316", strokeWidth: 0, r: 5 }}
+              dot={{ fill: "#c27035", strokeWidth: 0, r: 3 }}
+              activeDot={{ fill: "#a85d2a", strokeWidth: 0, r: 5 }}
             />
           </LineChart>
         </ResponsiveContainer>
