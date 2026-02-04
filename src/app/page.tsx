@@ -9,7 +9,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold text-gray-900">ARKES</span>
-            <span className="text-xs text-gray-400 font-mono">v0.1</span>
+            <span className="text-xs text-gray-400 font-mono">v0.1__TEST</span>
           </div>
           <span className="text-xs text-gray-500 font-mono">
             Archive Market Terminal
