@@ -25,30 +25,30 @@ export function MarketplaceConnector({ query }: MarketplaceConnectorProps) {
   );
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4">
-      <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+    <div className="card rounded-2xl p-5">
+      <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-4">
         Marketplace Connector
       </h3>
-      <div className="space-y-4">
+      <div className="space-y-5">
         {Object.entries(groupedPlatforms).map(([category, platforms]) => (
           <div key={category}>
-            <span className="text-xs text-gray-400 mb-2 block">
+            <span className="text-[10px] text-zinc-400 font-medium tracking-wide mb-2 block">
               {categoryLabels[category as keyof typeof categoryLabels]}
             </span>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {platforms.map((platform) => (
                 <a
                   key={platform.id}
                   href={buildMarketplaceUrl(platform, query)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-orange-50 rounded text-sm transition-colors group"
+                  className="flex items-center justify-between px-4 py-2.5 bg-zinc-50/50 hover:bg-orange-50 rounded-xl text-sm transition-all group"
                 >
-                  <span className="text-gray-700 group-hover:text-orange-600">
+                  <span className="text-zinc-600 group-hover:text-orange-600 font-medium">
                     {platform.name}
                   </span>
                   <svg
-                    className="w-4 h-4 text-gray-400 group-hover:text-orange-500"
+                    className="w-4 h-4 text-zinc-300 group-hover:text-orange-500 transition-colors"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

@@ -10,43 +10,49 @@ export function FairValuePanel({ range }: FairValuePanelProps) {
   const formatPrice = (value: number) => `¥${value.toLocaleString()}`;
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4">
-      <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+    <div className="card rounded-2xl p-5">
+      <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-4">
         Fair Value
       </h3>
       <div className="text-center">
-        <div className="text-4xl font-bold text-gray-900 mb-2">
+        <div className="text-4xl font-bold text-zinc-900 mb-1 tracking-tight">
           {formatPrice(range.median || Math.floor((range.min + range.max) / 2))}
         </div>
-        <div className="text-sm text-gray-500">推定中央値</div>
+        <div className="text-sm text-zinc-400 font-light">推定中央値</div>
       </div>
-      <div className="mt-4 pt-4 border-t border-gray-100">
+      <div className="mt-5 pt-5 border-t border-zinc-100">
         <div className="flex justify-between text-sm">
           <div>
-            <div className="text-gray-400 text-xs">MIN</div>
-            <div className="text-gray-700 font-medium">
+            <div className="text-[10px] text-zinc-400 font-medium tracking-wide mb-1">
+              MIN
+            </div>
+            <div className="text-zinc-700 font-semibold">
               {formatPrice(range.min)}
             </div>
           </div>
           <div className="text-center">
-            <div className="text-gray-400 text-xs">MEDIAN</div>
-            <div className="text-orange-600 font-medium">
+            <div className="text-[10px] text-zinc-400 font-medium tracking-wide mb-1">
+              MEDIAN
+            </div>
+            <div className="text-orange-600 font-semibold">
               {formatPrice(
                 range.median || Math.floor((range.min + range.max) / 2)
               )}
             </div>
           </div>
           <div className="text-right">
-            <div className="text-gray-400 text-xs">MAX</div>
-            <div className="text-gray-700 font-medium">
+            <div className="text-[10px] text-zinc-400 font-medium tracking-wide mb-1">
+              MAX
+            </div>
+            <div className="text-zinc-700 font-semibold">
               {formatPrice(range.max)}
             </div>
           </div>
         </div>
         {/* Range bar */}
-        <div className="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+        <div className="mt-4 h-2 bg-zinc-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-gray-300 via-orange-400 to-gray-300 rounded-full"
+            className="h-full bg-gradient-to-r from-zinc-300 via-orange-500 to-zinc-300 rounded-full"
             style={{ width: "100%" }}
           />
         </div>

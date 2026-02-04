@@ -65,11 +65,11 @@ function AnalyzeContent() {
   return (
     <main className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="border-b border-gray-200 bg-white sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-6">
+      <header className="glass border-b border-white/20 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center gap-6">
           <Link
             href="/"
-            className="text-xl font-bold text-gray-900 hover:text-orange-600 transition-colors"
+            className="text-xl font-semibold text-zinc-900 hover:text-orange-600 transition-colors"
           >
             ARKES
           </Link>
@@ -80,14 +80,16 @@ function AnalyzeContent() {
       </header>
 
       {/* Main content */}
-      <div className="flex-1 p-4">
+      <div className="flex-1 p-6">
         <div className="max-w-7xl mx-auto">
           {/* Loading state */}
           {loading && (
             <div className="flex items-center justify-center h-96">
               <div className="text-center">
-                <div className="w-12 h-12 border-4 border-gray-200 border-t-orange-500 rounded-full animate-spin mx-auto mb-4" />
-                <p className="text-gray-500">市場データを分析中...</p>
+                <div className="w-14 h-14 border-4 border-zinc-100 border-t-orange-500 rounded-full animate-spin mx-auto mb-4" />
+                <p className="text-zinc-400 font-light">
+                  市場データを分析中...
+                </p>
               </div>
             </div>
           )}
@@ -96,10 +98,10 @@ function AnalyzeContent() {
           {error && !loading && (
             <div className="flex items-center justify-center h-96">
               <div className="text-center">
-                <p className="text-red-500 mb-4">{error}</p>
+                <p className="text-rose-500 mb-4">{error}</p>
                 <button
                   onClick={handleRetry}
-                  className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded transition-colors"
+                  className="btn-primary px-6 py-2.5 text-white rounded-xl font-medium"
                 >
                   リトライ
                 </button>
@@ -109,26 +111,28 @@ function AnalyzeContent() {
 
           {/* Dashboard */}
           {data && !loading && (
-            <div className="grid grid-cols-12 gap-4">
+            <div className="grid grid-cols-12 gap-5">
               {/* Left column - Main data */}
-              <div className="col-span-12 lg:col-span-9 space-y-4">
+              <div className="col-span-12 lg:col-span-9 space-y-5">
                 {/* Title & Overview */}
-                <div className="bg-white border border-gray-200 rounded-lg p-4">
-                  <h1 className="text-2xl font-bold text-gray-900 mb-2">
+                <div className="card rounded-2xl p-6">
+                  <h1 className="text-2xl font-bold text-zinc-900 mb-2 tracking-tight">
                     {data.pageTitle}
                   </h1>
-                  <p className="text-gray-600">{data.overview}</p>
+                  <p className="text-zinc-500 leading-relaxed">
+                    {data.overview}
+                  </p>
                 </div>
 
                 {/* Top metrics row */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <FairValuePanel range={data.estimatedRange} />
                   <LiquidityPanel
                     level={data.liquidity}
                     score={data.liquidityScore}
                   />
-                  <div className="bg-white border border-gray-200 rounded-lg p-4">
-                    <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">
+                  <div className="card rounded-2xl p-5">
+                    <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-5">
                       Scores
                     </h3>
                     <div className="flex justify-around">
@@ -147,13 +151,13 @@ function AnalyzeContent() {
                 </div>
 
                 {/* Charts row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <PriceTrendChart data={data.priceTrend} />
                   <PriceDistributionChart data={data.priceDistribution} />
                 </div>
 
                 {/* Insights row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <InsightsPanel
                     title="Market Insights"
                     items={data.marketInsights}
@@ -171,8 +175,8 @@ function AnalyzeContent() {
 
                 {/* Suggested keywords */}
                 {data.suggestedKeywords.length > 0 && (
-                  <div className="bg-white border border-gray-200 rounded-lg p-4">
-                    <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+                  <div className="card rounded-2xl p-5">
+                    <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-4">
                       Related Searches
                     </h3>
                     <div className="flex flex-wrap gap-2">
@@ -180,7 +184,7 @@ function AnalyzeContent() {
                         <Link
                           key={index}
                           href={`/analyze?q=${encodeURIComponent(keyword)}`}
-                          className="px-3 py-1.5 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-300 rounded text-sm text-gray-700 hover:text-orange-600 transition-colors"
+                          className="px-4 py-2 bg-zinc-50/50 hover:bg-orange-50 border border-zinc-200/60 hover:border-orange-300 rounded-xl text-sm text-zinc-600 hover:text-orange-600 transition-all"
                         >
                           {keyword}
                         </Link>
@@ -191,9 +195,9 @@ function AnalyzeContent() {
               </div>
 
               {/* Right column - Sidebar */}
-              <div className="col-span-12 lg:col-span-3 space-y-4">
+              <div className="col-span-12 lg:col-span-3 space-y-5">
                 <MarketplaceConnector query={query} />
-                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                <div className="card rounded-2xl p-5">
                   <TrendNodes
                     nodes={TREND_NODES.slice(0, 5)}
                     title="Recent Nodes"
@@ -206,7 +210,9 @@ function AnalyzeContent() {
           {/* Empty state */}
           {!query && !loading && (
             <div className="flex items-center justify-center h-96">
-              <p className="text-gray-500">検索クエリを入力してください</p>
+              <p className="text-zinc-400 font-light">
+                検索クエリを入力してください
+              </p>
             </div>
           )}
         </div>
@@ -219,8 +225,8 @@ function LoadingFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
-        <div className="w-12 h-12 border-4 border-gray-200 border-t-orange-500 rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-gray-500">読み込み中...</p>
+        <div className="w-14 h-14 border-4 border-zinc-100 border-t-orange-500 rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-zinc-400 font-light">読み込み中...</p>
       </div>
     </div>
   );

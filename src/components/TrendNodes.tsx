@@ -11,7 +11,7 @@ interface TrendNodesProps {
 export function TrendNodes({ nodes, title = "Trend Nodes" }: TrendNodesProps) {
   return (
     <div>
-      <h2 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+      <h2 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-4">
         {title}
       </h2>
       <div className="flex flex-wrap gap-2">
@@ -19,7 +19,7 @@ export function TrendNodes({ nodes, title = "Trend Nodes" }: TrendNodesProps) {
           <Link
             key={index}
             href={`/analyze?q=${encodeURIComponent(node.query)}`}
-            className="px-3 py-1.5 bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-300 rounded text-sm text-gray-700 hover:text-orange-600 transition-colors"
+            className="px-4 py-2 bg-white/60 hover:bg-orange-50 border border-zinc-200/60 hover:border-orange-300 rounded-xl text-sm text-zinc-600 hover:text-orange-600 shadow-sm hover:shadow transition-all"
           >
             {node.label || node.query}
           </Link>

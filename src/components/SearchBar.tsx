@@ -15,6 +15,7 @@ export function SearchBar({
   size = "large",
 }: SearchBarProps) {
   const [query, setQuery] = useState(defaultValue);
+  const [isFocused, setIsFocused] = useState(false);
   const router = useRouter();
 
   const handleSubmit = (e: FormEvent) => {
@@ -32,20 +33,28 @@ export function SearchBar({
 
   return (
     <form onSubmit={handleSubmit} className="w-full">
-      <div className="relative">
+      <div
+        className={`relative rounded-2xl transition-all duration-300 ${
+          isFocused
+            ? "shadow-lg shadow-orange-500/10"
+            : "shadow-md shadow-zinc-200/50"
+        }`}
+      >
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
           placeholder="ブランド名 + アイテム（例: PRADA ナイロンジャケット）"
-          className={`w-full bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400 transition-colors ${
-            isLarge ? "px-5 py-4 text-lg" : "px-4 py-2.5 text-sm"
+          className={`w-full bg-white/80 backdrop-blur-sm border-0 rounded-2xl focus:outline-none focus:ring-2 focus:ring-orange-400/50 placeholder:text-zinc-400 ${
+            isLarge ? "px-6 py-5 text-lg" : "px-5 py-3 text-sm"
           }`}
         />
         <button
           type="submit"
-          className={`absolute right-2 top-1/2 -translate-y-1/2 bg-orange-500 hover:bg-orange-600 text-white font-medium rounded transition-colors ${
-            isLarge ? "px-6 py-2" : "px-4 py-1.5 text-sm"
+          className={`absolute right-2 top-1/2 -translate-y-1/2 btn-primary text-white font-medium rounded-xl ${
+            isLarge ? "px-7 py-2.5" : "px-5 py-2 text-sm"
           }`}
         >
           分析

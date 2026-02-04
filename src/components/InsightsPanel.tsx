@@ -12,7 +12,7 @@ export function InsightsPanel({
   variant = "insight",
 }: InsightsPanelProps) {
   const iconColors = {
-    insight: "text-blue-500",
+    insight: "text-sky-500",
     note: "text-orange-500",
   };
 
@@ -50,15 +50,17 @@ export function InsightsPanel({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4">
-      <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+    <div className="card rounded-2xl p-5">
+      <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-4">
         {title}
       </h3>
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         {items.map((item, index) => (
-          <li key={index} className="flex items-start gap-2 text-sm">
-            <span className={iconColors[variant]}>{icons[variant]}</span>
-            <span className="text-gray-700">{item}</span>
+          <li key={index} className="flex items-start gap-3 text-sm">
+            <span className={`mt-0.5 ${iconColors[variant]}`}>
+              {icons[variant]}
+            </span>
+            <span className="text-zinc-600 leading-relaxed">{item}</span>
           </li>
         ))}
       </ul>

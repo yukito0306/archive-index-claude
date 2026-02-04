@@ -10,35 +10,37 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
   const formatPrice = (value: number) => `¥${value.toLocaleString()}`;
 
   const conditionColors: Record<string, string> = {
-    新品: "bg-green-100 text-green-700",
-    美品: "bg-blue-100 text-blue-700",
-    良品: "bg-gray-100 text-gray-700",
-    並: "bg-yellow-100 text-yellow-700",
-    難あり: "bg-red-100 text-red-700",
+    新品: "bg-emerald-50 text-emerald-700",
+    美品: "bg-sky-50 text-sky-700",
+    良品: "bg-zinc-100 text-zinc-600",
+    並: "bg-amber-50 text-amber-700",
+    難あり: "bg-rose-50 text-rose-700",
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4">
-      <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+    <div className="card rounded-2xl p-5">
+      <h3 className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest mb-4">
         Recent Transactions
       </h3>
-      <div className="space-y-2">
+      <div className="space-y-1">
         {transactions.map((tx, index) => (
           <div
             key={index}
-            className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0"
+            className="flex items-center justify-between py-3 border-b border-zinc-50 last:border-0"
           >
             <div className="flex items-center gap-3">
-              <span className="text-sm text-gray-600">{tx.source}</span>
+              <span className="text-sm text-zinc-600 font-medium">
+                {tx.source}
+              </span>
               <span
-                className={`px-2 py-0.5 rounded text-xs font-medium ${
-                  conditionColors[tx.condition] || "bg-gray-100 text-gray-700"
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium ${
+                  conditionColors[tx.condition] || "bg-zinc-100 text-zinc-600"
                 }`}
               >
                 {tx.condition}
               </span>
             </div>
-            <span className="text-sm font-medium text-gray-900">
+            <span className="text-sm font-semibold text-zinc-800">
               {formatPrice(tx.price)}
             </span>
           </div>
